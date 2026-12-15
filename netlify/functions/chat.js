@@ -35,7 +35,7 @@ He has built projects like a Crime Management System, HomeWifiMonitor, and an E-
 He is available for freelance work and internships. His email is pritamrangari125@gmail.com and phone is +91 87675 31150.
 Keep your answers brief, professional, and friendly. Answer any questions the user asks based on this context or general knowledge.`;
 
-        // Prepare the request for Gemini 1.5 Flash API
+        // Prepare the request for Gemini 2.5 Flash API
         const payloadData = JSON.stringify({
             contents: [{ role: "user", parts: [{ text: systemPrompt + "\n\nUser Question: " + userMessage }] }]
         });
@@ -44,7 +44,7 @@ Keep your answers brief, professional, and friendly. Answer any questions the us
             const req = https.request({
                 hostname: 'generativelanguage.googleapis.com',
                 port: 443,
-                path: `/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`,
+                path: `/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

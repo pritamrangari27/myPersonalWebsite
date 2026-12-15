@@ -62,7 +62,14 @@ Keep your answers brief, professional, and friendly. Answer any questions the us
                         }
                     } else {
                         console.error("Gemini API Error:", body);
-                        reject(new Error(`Gemini API responded with status: ${res.statusCode}`));
+                        let apiErrorMsg = `Gemini API responded with status: ${res.statusCode}`;
+                        try {
+                            const parsed = JSON.parse(body);
+                            if (parsed?.error?.message) {
+                                apiErrorMsg += ` - ${parsed.error.message}`;
+                            }
+                        } catch (_) {}
+                        reject(new Error(apiErrorMsg));
                     }
                 });
             });
@@ -83,7 +90,7 @@ Keep your answers brief, professional, and friendly. Answer any questions the us
         console.error("Error in chat function:", error);
         return {
             statusCode: 500,
-            body: JSON.stringify({ error: 'Failed to process request' })
+            body: JSON.stringify({ error: 'Failed to process request', details: error.message })
         };
     }
 };

@@ -575,7 +575,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     headers: { 'Content-Type': 'application/json' }
                 });
 
-                if (!response.ok) throw new Error('Network response was not ok');
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => ({}));
+                    throw new Error(errData.details || errData.error || `HTTP ${response.status}`);
+                }
                 
                 const data = await response.json();
                 

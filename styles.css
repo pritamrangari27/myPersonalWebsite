@@ -787,6 +787,15 @@ section {
     flex-direction: column;
 }
 
+.project-hidden {
+    display: none !important;
+}
+
+.projects-more-container {
+    text-align: center;
+    margin-top: 2.5rem;
+}
+
 .project-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);

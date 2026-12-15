@@ -610,4 +610,40 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     }
+
+    // Show only 3 cards initially with a toggle button to show/hide the rest
+    function setupCardToggle(cardSelector, buttonId, moreLabel, initialVisible = 3) {
+        const cards = document.querySelectorAll(cardSelector);
+        const toggleBtn = document.getElementById(buttonId);
+        if (!toggleBtn) return;
+
+        if (cards.length <= initialVisible) {
+            toggleBtn.style.display = 'none';
+            return;
+        }
+
+        let showingAll = false;
+        cards.forEach((card, index) => {
+            if (index >= initialVisible) {
+                card.classList.add('project-hidden');
+            }
+        });
+
+        toggleBtn.addEventListener('click', () => {
+            showingAll = !showingAll;
+            cards.forEach((card, index) => {
+                if (index >= initialVisible) {
+                    card.classList.toggle('project-hidden', !showingAll);
+                    if (showingAll) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }
+                }
+            });
+            toggleBtn.textContent = showingAll ? 'Show Less' : moreLabel;
+        });
+    }
+
+    setupCardToggle('#projects .project-card', 'toggle-projects-btn', 'More Projects');
+    setupCardToggle('#publications .project-card', 'toggle-publications-btn', 'More Publications');
 });

@@ -779,6 +779,10 @@ section {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.25rem;
     }
+
+    .home-preview-grid .project-card:nth-child(n+3) {
+        display: none;
+    }
 }
 
 .project-card {
@@ -810,65 +814,96 @@ section {
 
 .experience-showcase {
     display: grid;
-    grid-template-columns: 1.45fr 0.85fr;
-    gap: 2rem;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 1.75rem;
     background: white;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 2rem;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-    align-items: start;
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+    align-items: stretch;
+}
+
+.experience-main {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.experience-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 1.75rem 1.75rem 1.5rem;
+    color: white;
+    border-bottom: 3px solid #38bdf8;
 }
 
 .experience-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
 }
 
 .exp-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
+    padding: 4px 12px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 .exp-badge-role {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 .exp-badge-date {
-    background: #f1f5f9;
-    color: #475569;
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .experience-title {
-    font-size: 1.6rem;
-    color: #1e293b;
+    font-size: 1.65rem;
+    color: #ffffff;
     margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
 }
 
 .experience-org {
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    color: #3498db;
-    margin-bottom: 1rem;
+    color: #7dd3fc;
+    margin: 0;
 }
 
 .experience-org span {
-    color: #64748b;
+    display: block;
+    color: #94a3b8;
     font-weight: 500;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+.experience-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .experience-summary {
     color: #475569;
     line-height: 1.65;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
 }
 
 .experience-highlights {
@@ -880,44 +915,46 @@ section {
 .experience-highlight-card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-left: 4px solid #3498db;
+    border-top: 3px solid #0f172a;
     border-radius: 12px;
     padding: 1.1rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.experience-highlight-card:hover {
+    transform: translateY(-2px);
+    border-top-color: #3498db;
 }
 
 .highlight-card-head {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.6rem;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 0.65rem;
 }
 
-.highlight-card-head i {
-    font-size: 1.2rem;
+.highlight-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: #3498db;
-    background: #e0f2fe;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
 }
 
 .highlight-card-head h4 {
-    font-size: 1rem;
-    color: #1e293b;
+    font-size: 1.05rem;
+    color: #0f172a;
     margin: 0;
 }
 
-.highlight-card-head span {
+.highlight-sub {
     font-size: 0.78rem;
     color: #64748b;
+    font-weight: 500;
 }
 
 .experience-highlight-card p {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #475569;
     line-height: 1.55;
     margin: 0;
@@ -926,10 +963,11 @@ section {
 .experience-cert-panel {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 1rem;
+    border-radius: 16px;
+    padding: 1.1rem;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.85rem;
 }
 
@@ -1000,14 +1038,30 @@ section {
     gap: 8px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 992px) {
     .experience-showcase {
         grid-template-columns: 1fr;
-        padding: 1.25rem;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
     }
 
-    .experience-highlights {
-        grid-template-columns: 1fr;
+    .experience-highlights,
+    .experience-cert-panel {
+        display: none;
+    }
+
+    .experience-banner {
+        padding: 1.35rem;
+    }
+
+    .experience-title {
+        font-size: 1.35rem;
+    }
+
+    .experience-body {
+        padding: 1.25rem;
     }
 }
 

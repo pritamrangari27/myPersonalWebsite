@@ -19,6 +19,7 @@
             </div>
             <div class="nav-menu" id="nav-menu">
                 <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#experience" class="nav-link">Experience</a>
                 <a href="projects.html" class="nav-link">Projects</a>
                 <a href="index.html#education" class="nav-link">Education</a>
                 <a href="publications.html" class="nav-link">Publications</a>
@@ -40,8 +41,15 @@
                 <h2 class="section-title">All Projects</h2>
                 <p class="section-subtitle">Complete showcase of my work and experiments.</p>
             </div>
+            <div class="project-filters" role="group" aria-label="Filter projects by category">
+                <button class="filter-btn active" type="button" data-filter="all">All</button>
+                <button class="filter-btn" type="button" data-filter="ai">AI &amp; ML</button>
+                <button class="filter-btn" type="button" data-filter="web">Web</button>
+                <button class="filter-btn" type="button" data-filter="iot">IoT &amp; Security</button>
+                <button class="filter-btn" type="button" data-filter="cpp">C++</button>
+            </div>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card" data-category="web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop&auto=format&q=80" alt="E-Commerce Website" onerror="this.src='https://via.placeholder.com/600x400/e74c3c/ffffff?text=E-Commerce+Website'">
                         <div class="project-overlay">
@@ -71,7 +79,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="ai web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&auto=format&q=80" alt="Task Management App" onerror="this.src='https://via.placeholder.com/600x400/2ecc71/ffffff?text=Task+Management+App'">
                         <div class="project-overlay">
@@ -101,7 +109,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&h=400&fit=crop&auto=format&q=80" alt="Weather App" onerror="this.src='https://via.placeholder.com/600x400/f39c12/ffffff?text=Weather+App'">
                         <div class="project-overlay">
@@ -132,7 +140,7 @@
                 </div>
 
                 <!-- New project: ESP32 Voice Assistant -->
-                <div class="project-card">
+                <div class="project-card" data-category="iot ai">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop&auto=format&q=80" alt="ESP32 Voice Assistant" onerror="this.src='https://via.placeholder.com/600x400/95a5a6/ffffff?text=ESP32+Voice+Assistant'">
                         <div class="project-overlay">
@@ -163,7 +171,7 @@
                 </div>
 
                 <!-- New project: Smart Shopping Basket (RFID) -->
-                <div class="project-card">
+                <div class="project-card" data-category="iot">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=600&h=400&fit=crop&auto=format&q=80" alt="Smart Shopping Basket" onerror="this.src='https://via.placeholder.com/600x400/8e44ad/ffffff?text=Smart+Basket'">
                         <div class="project-overlay">
@@ -194,7 +202,7 @@
                 </div>
 
                 <!-- New project: Bank Management System (C++) -->
-                <div class="project-card">
+                <div class="project-card" data-category="cpp">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&h=400&fit=crop&auto=format&q=80" alt="Bank Management System" onerror="this.src='https://via.placeholder.com/600x400/2c3e50/ffffff?text=Bank+System'">
                         <div class="project-overlay">
@@ -225,7 +233,7 @@
                 </div>
 
                 <!-- New project: Eco-Loop AI -->
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop&auto=format&q=80" alt="Eco-Loop AI" onerror="this.src='https://via.placeholder.com/600x400/2ecc71/ffffff?text=Eco-Loop+AI'">
                         <div class="project-overlay">
@@ -256,7 +264,7 @@
                 </div>
 
                 <!-- New project: Web Application Development Club -->
-                <div class="project-card">
+                <div class="project-card" data-category="web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop&auto=format&q=80" alt="WAD Club Website" onerror="this.src='https://via.placeholder.com/600x400/9b59b6/ffffff?text=WAD+Club'">
                         <div class="project-overlay">
@@ -287,7 +295,7 @@
                 </div>
 
                 <!-- New project: MLSA Website -->
-                <div class="project-card">
+                <div class="project-card" data-category="web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop&auto=format&q=80" alt="MLSA Website" onerror="this.src='https://via.placeholder.com/600x400/3498db/ffffff?text=MLSA+Website'">
                         <div class="project-overlay">
@@ -318,7 +326,7 @@
                 </div>
 
                 <!-- New project: Dagwale Coaching Classes -->
-                <div class="project-card">
+                <div class="project-card" data-category="web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?w=600&h=400&fit=crop&auto=format&q=80" alt="Dagwale Coaching Classes" onerror="this.src='https://via.placeholder.com/600x400/e67e22/ffffff?text=Coaching+Classes'">
                         <div class="project-overlay">
@@ -349,7 +357,7 @@
                 </div>
 
                 <!-- New project: HomeWifiMonitor -->
-                <div class="project-card">
+                <div class="project-card" data-category="iot web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop&auto=format&q=80" alt="HomeWifiMonitor" onerror="this.src='https://via.placeholder.com/600x400/27ae60/ffffff?text=HomeWifiMonitor'">
                         <div class="project-overlay">
@@ -380,7 +388,7 @@
                 </div>
 
                 <!-- New project: E-Learning Platform -->
-                <div class="project-card">
+                <div class="project-card" data-category="web">
                     <div class="project-image">
                         <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600&h=400&fit=crop&auto=format&q=80" alt="E-Learning Platform" onerror="this.src='https://via.placeholder.com/600x400/8e44ad/ffffff?text=E-Learning'">
                         <div class="project-overlay">

@@ -613,4 +613,29 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     }
+
+    // Project category filters on projects.html
+    const filterButtons = document.querySelectorAll('.project-filters .filter-btn');
+    const filterableCards = document.querySelectorAll('#projects .project-card[data-category]');
+
+    if (filterButtons.length > 0 && filterableCards.length > 0) {
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                filterableCards.forEach(card => {
+                    const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+                    const shouldShow = filter === 'all' || categories.includes(filter);
+                    card.classList.toggle('project-hidden', !shouldShow);
+                    if (shouldShow) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+    }
 });

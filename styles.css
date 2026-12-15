@@ -769,9 +769,16 @@ section {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     padding: 10px; /* Add padding to prevent edge overflow on hover */
+}
+
+@media (max-width: 992px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
 }
 
 .project-card {
@@ -794,6 +801,49 @@ section {
 .projects-more-container {
     text-align: center;
     margin-top: 2.5rem;
+}
+
+.experience-list {
+    margin: 0.75rem 0 0 1.2rem;
+    padding: 0;
+    color: #475569;
+    line-height: 1.65;
+}
+
+.experience-list li {
+    margin-bottom: 0.5rem;
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: white;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    border-color: #3498db;
+    color: #3498db;
+    transform: translateY(-1px);
+}
+
+.filter-btn.active {
+    background: #2c3e50;
+    border-color: #2c3e50;
+    color: white;
 }
 
 .project-card:hover {
@@ -1322,7 +1372,8 @@ section {
         padding: 0 8px; 
     }
     .projects-grid { 
-        grid-template-columns: 1fr; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 1rem;
         padding: 8px; 
     }
     .container { padding: 0 15px; }
